@@ -814,6 +814,12 @@ if(TELA_TESTS)
   tela_add_test(l1 qwenimage_e2e_probe tests/cpu/qwenimage_e2e_probe.cpp
                 tela_qwenimage tela_qwen3vl tela_kernels)
   set_tests_properties(qwenimage_e2e_probe PROPERTIES RESOURCE_LOCK gpu TIMEOUT 3600)
+  # Engine-entry smoke gate: family().create()/configure/render product-face smoke -- one
+  # prompt through RenderPipeline into the RGB24 frames contract + validate negative
+  # assertions (unknown-extra rejection, pending-CFG guard). Minutes-scale like its e2e sibling.
+  tela_add_test(l1 qwenimage_engine_entry_probe tests/cpu/qwenimage_engine_entry_probe.cpp
+                tela_qwenimage tela_qwen3vl tela_kernels tela_engine_util)
+  set_tests_properties(qwenimage_engine_entry_probe PROPERTIES RESOURCE_LOCK gpu TIMEOUT 1800)
   tela_add_test(cpu text_encoder_w4a8 tests/cpu/text_encoder_w4a8.cpp tela_qwen3vl tela_engine)
   tela_add_test(cpu vae_fit tests/cpu/vae_fit.cpp tela_h3_video_vae)
   tela_add_test(cpu vae_image tests/cpu/vae_image.cpp tela_h3_video_vae tela_cli_support)
